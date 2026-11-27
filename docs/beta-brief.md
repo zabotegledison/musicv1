@@ -115,3 +115,17 @@ Microtiming nas bases; análise de corpus para a ordem das unidades.
 4. `src/js/guided.js`: Fases 1 e 2.
 5. Fases 3 e 4.
 6. Sessão de 25 minutos: cronômetro, sugestão de passagem, resumo, retomada.
+
+## Estado (27/11/2026)
+
+Feito: passos 1 a 4 (abas, `curriculum.js`, `progress.js`, `guided.js` com Fases 1 e 2, tela "I miei progressi / My progress").
+
+Escolhas feitas na implementação (a revisar com o uso):
+- "Adiar" vale até o dia seguinte. Sem nenhuma unidade em foco, a proposta aparece mesmo adiada.
+- "Fatto senza leggere / Done without reading" existe a partir da Fase 2 e só com a partitura escondida; conta uma vez por estudo. Sem base escolhida, conta a posição mas não a base.
+- Fase 1: escolhe a posição menos tocada; "posição seguinte" no máximo 2 posições por dia por unidade. Ao recarregar a página, retoma a posição do dia.
+- Fase 2: favorece a posição com menos "sem ler", depois a menos tocada. Em volta, Rest tem peso 1 e as outras adquiridas peso 2. B7/B1: nunca duas seguidas, contando o fim do giro com o começo (`onBeat` em `curriculum.js`).
+- Unidade reaberta volta à Fase 2, com os contadores mantidos.
+- A sessão guiada toca sem o pad harmônico do Laboratório e usa os mesmos controles internos de base e tempo.
+
+Falta: Fases 3 e 4, sessão de 25 minutos com cronômetro, aquecimento, resumo final.

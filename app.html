@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/css/style.css?v=41" />
+  <link rel="stylesheet" href="src/css/style.css?v=42" />
 </head>
 <body>
 
@@ -34,10 +34,7 @@
     <button type="button" class="view-tab" role="tab" data-view="lab" data-i18n="tabLab">Lab</button>
   </div>
 
-  <section id="guidedView" class="guided-view">
-    <h2 data-i18n="guidedTitle">Guided session</h2>
-    <p class="hint" data-i18n="guidedSoon">Under construction. The six modules are in the Lab tab.</p>
-  </section>
+  <section id="guidedView" class="guided-view" aria-live="polite"></section>
 
   <details class="app-about">
     <summary data-i18n="appAboutSummary">Practice flow &amp; about this prototype</summary>
@@ -685,10 +682,8 @@
   // a stale Italian string on screen.
   (function () {
     const GUIDED = {
-      en: { tabGuided: "Guided session", tabLab: "Lab", guidedTitle: "Guided session",
-            guidedSoon: "Under construction. The six modules are in the Lab tab." },
-      it: { tabGuided: "Sessione guidata", tabLab: "Laboratorio", guidedTitle: "Sessione guidata",
-            guidedSoon: "In costruzione. I sei moduli sono nella scheda Laboratorio." }
+      en: { tabGuided: "Guided session", tabLab: "Lab" },
+      it: { tabGuided: "Sessione guidata", tabLab: "Laboratorio" }
     };
     const content = window.BSL_I18N_CONTENT = window.BSL_I18N_CONTENT || {};
     ['en','it','pt','es'].forEach(function (lang) {
@@ -709,6 +704,7 @@
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
       try { localStorage.setItem(KEY, view); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent('bsl:viewchange', { detail: { view: view } })); } catch (e) {}
     }
     let start = 'guided';
     try { start = localStorage.getItem(KEY) || 'guided'; } catch (e) {}
@@ -718,6 +714,9 @@
     });
   })();
 </script>
+<script src="src/js/curriculum.js?v=1"></script>
+<script src="src/js/progress.js?v=1"></script>
+<script src="src/js/guided.js?v=1"></script>
 <script src="src/js/i18n.js?v=5"></script>
 <script>
   // Compact animated dropdown: purely a visual layer over the existing

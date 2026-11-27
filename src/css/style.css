@@ -344,3 +344,59 @@ body:not([data-view="lab"]) > .app-about { display:none; }
 body[data-view="lab"] > .guided-view { display:none; }
 @media (max-width: 980px) { .view-tabs { padding:16px 18px 0; } .guided-view { margin:18px; } }
 @media print { .view-tabs { display:none !important; } }
+
+/* Beta: guided session */
+.g-h3 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-secondary); margin:20px 0 10px; }
+.g-units { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+.g-card { background:var(--background-elevated); border:1px solid var(--border-subtle); border-radius:12px; padding:12px 14px; min-width:200px; display:flex; flex-direction:column; gap:8px; }
+.g-card.active { border-color:var(--brazil-yellow); }
+.g-card-head { display:flex; align-items:center; gap:10px; }
+.g-card-phase { color:var(--text-secondary); font-size:13px; }
+.g-card-tag { font-size:12px; font-weight:700; color:var(--brazil-yellow); }
+.g-proposal { border-style:dashed; }
+.g-unit-name { font-size:18px; }
+.g-unit-name.big { font-size:26px; }
+.g-attacks { display:inline-flex; gap:3px; vertical-align:middle; }
+.g-attacks i { width:10px; height:16px; border-radius:2px; border:1px solid var(--rest-border); background:transparent; }
+.g-attacks i.on { background:var(--text-primary); border-color:var(--text-primary); }
+.g-work { border-top:1px solid var(--border-subtle); padding-top:18px; }
+.g-work-head { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px; }
+.g-phase-title { color:var(--text-secondary); font-weight:700; }
+.g-steps { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+.g-step { padding:6px 12px; font-size:13px; border-radius:999px; }
+.g-step.active { background:var(--brazil-yellow); border-color:var(--brazil-yellow); color:#1a1600; }
+.g-controls { display:flex; flex-wrap:wrap; gap:16px; margin:12px 0; }
+.g-field { display:flex; flex-direction:column; gap:6px; font-size:13px; color:var(--text-secondary); min-width:200px; }
+.g-field select, .g-field input { width:100%; }
+.g-actions { flex-wrap:wrap; gap:8px; margin:10px 0; }
+.g-limit { color:var(--brazil-yellow); }
+.g-studyline { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin:12px 0 8px; }
+.g-poslabel { font-weight:700; }
+.g-posmap { display:inline-flex; align-items:center; gap:4px; }
+.g-pos { display:inline-flex; flex-direction:column; align-items:center; width:34px; padding:3px 0; border:1px solid var(--border-subtle); border-radius:6px; font-size:12px; }
+.g-pos em { font-style:normal; font-weight:700; }
+.g-pos small { color:var(--text-secondary); }
+.g-pos.done { border-color:var(--a-border); background:var(--a-background); }
+.g-pos.current { outline:2px solid var(--brazil-yellow); }
+.g-barline { width:2px; height:28px; background:var(--text-secondary); margin:0 4px; }
+.g-pills { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+.g-pill-focus { outline:2px solid var(--brazil-yellow); }
+.g-score #osmd-container { min-height:180px; }
+.g-hidden.g-pills { visibility:hidden; }
+.g-score.g-hidden { position:relative; }
+.g-score.g-hidden #osmd-container { visibility:hidden; }
+.g-score.g-hidden::after { content:attr(data-hidden-label); position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--text-secondary); border:1px dashed var(--border-subtle); border-radius:12px; font-weight:700; }
+.g-msg { min-height:1.2em; color:var(--brazil-green); font-weight:700; }
+.g-counters { font-size:14px; }
+.g-counters b { color:var(--brazil-green); }
+.g-footer { flex-wrap:wrap; gap:8px; }
+.g-progress { margin-top:22px; border-top:1px solid var(--border-subtle); padding-top:14px; }
+.g-progress summary { cursor:pointer; font-weight:700; }
+.g-table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13px; }
+.g-table th, .g-table td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--border-subtle); vertical-align:middle; }
+.g-table th { color:var(--text-secondary); font-weight:700; }
+.g-row-new td { color:var(--text-secondary); }
+.g-small { padding:5px 10px; font-size:12px; }
+.g-file { flex-wrap:wrap; gap:8px; }
+#gProgressTable { overflow-x:auto; }
+@media (max-width: 640px) { .g-card { min-width:0; flex:1 1 100%; } .g-field { min-width:0; flex:1 1 100%; } }
