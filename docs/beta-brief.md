@@ -97,3 +97,14 @@ Microtiming nas bases; análise de corpus para a ordem das unidades.
 - "Base" = faixa de acompanhamento (Baião, Batucada, Frevo, Ijexá, Maracatu, Partido Alto, Samba, Samba Funk, Xote).
 - O Creative Flow atual gera uma partitura híbrida; não tem modo sem partitura. A função `play()` já aceita `callResponse`, mas nenhum botão a usa.
 - Nenhum padrão de `patterns.js` contém A4 ou A6.
+
+## Decisões tomadas
+
+- **Base** = faixa de acompanhamento (`AUDIO_TRACKS` em `manifest.js`). Confirmado.
+- **"Tocada sem ler"**: botão esconde a partitura; no fim do giro o aluno toca "consegui"; só então a posição e a base contam para o critério. Fase 4 e escuta da Fase 1 em pergunta e resposta (app toca 2 compassos, deixa 2 em silêncio). Aprovado.
+- **Idioma da sessão guiada**: italiano e inglês. Visitantes em português ou espanhol veem a sessão guiada em inglês; o Laboratório continua nos 4 idiomas.
+
+## Em aberto
+
+- **Fase 3**: proposta de usar o gerador da Fase 2 sobre uma base ainda não usada, oferecendo um padrão tradicional só quando ele contém apenas unidades conhecidas.
+- **Segunda unidade em foco**: proposta de abrir B2 só quando A1 chegar à Fase 3 (valor configurável).
