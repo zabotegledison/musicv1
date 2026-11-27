@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/css/style.css?v=40" />
+  <link rel="stylesheet" href="src/css/style.css?v=41" />
 </head>
 <body>
 
@@ -27,6 +27,17 @@
     <h1><span class="t-brazilian">Brazilian</span> <span class="t-lab">Syncopation Lab</span></h1>
         <p class="app-tagline">From rhythmic micro-units to improvisation across Brazilian jazz contexts &mdash; prototype, pedagogical testing version</p>
   </header>
+
+  <!-- Beta: guided session / lab switch. The lab is the existing app, untouched. -->
+  <div class="view-tabs" role="tablist">
+    <button type="button" class="view-tab" role="tab" data-view="guided" data-i18n="tabGuided">Guided session</button>
+    <button type="button" class="view-tab" role="tab" data-view="lab" data-i18n="tabLab">Lab</button>
+  </div>
+
+  <section id="guidedView" class="guided-view">
+    <h2 data-i18n="guidedTitle">Guided session</h2>
+    <p class="hint" data-i18n="guidedSoon">Under construction. The six modules are in the Lab tab.</p>
+  </section>
 
   <details class="app-about">
     <summary data-i18n="appAboutSummary">Practice flow &amp; about this prototype</summary>
@@ -667,6 +678,45 @@
       btnLight: "Partitura sobre fondo claro"
     }
   };
+</script>
+<script>
+  // Guided session strings (beta): English and Italian only. Portuguese and
+  // Spanish visitors get the English text, so switching language never leaves
+  // a stale Italian string on screen.
+  (function () {
+    const GUIDED = {
+      en: { tabGuided: "Guided session", tabLab: "Lab", guidedTitle: "Guided session",
+            guidedSoon: "Under construction. The six modules are in the Lab tab." },
+      it: { tabGuided: "Sessione guidata", tabLab: "Laboratorio", guidedTitle: "Sessione guidata",
+            guidedSoon: "In costruzione. I sei moduli sono nella scheda Laboratorio." }
+    };
+    const content = window.BSL_I18N_CONTENT = window.BSL_I18N_CONTENT || {};
+    ['en','it','pt','es'].forEach(function (lang) {
+      content[lang] = Object.assign({}, content[lang] || {}, GUIDED[lang] || GUIDED.en);
+    });
+  })();
+
+  // Tab switch: shows either the guided session or the lab. Remembers the
+  // last tab in this browser; the guided session is the default.
+  (function () {
+    const KEY = 'bslBeta.view';
+    function show(view) {
+      if (view !== 'lab') view = 'guided';
+      document.body.setAttribute('data-view', view);
+      document.querySelectorAll('.view-tab').forEach(function (b) {
+        const on = b.getAttribute('data-view') === view;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      try { localStorage.setItem(KEY, view); } catch (e) {}
+    }
+    let start = 'guided';
+    try { start = localStorage.getItem(KEY) || 'guided'; } catch (e) {}
+    show(start);
+    document.querySelectorAll('.view-tab').forEach(function (b) {
+      b.addEventListener('click', function () { show(b.getAttribute('data-view')); });
+    });
+  })();
 </script>
 <script src="src/js/i18n.js?v=5"></script>
 <script>

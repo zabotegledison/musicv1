@@ -104,7 +104,14 @@ Microtiming nas bases; análise de corpus para a ordem das unidades.
 - **"Tocada sem ler"**: botão esconde a partitura; no fim do giro o aluno toca "consegui"; só então a posição e a base contam para o critério. Fase 4 e escuta da Fase 1 em pergunta e resposta (app toca 2 compassos, deixa 2 em silêncio). Aprovado.
 - **Idioma da sessão guiada**: italiano e inglês. Visitantes em português ou espanhol veem a sessão guiada em inglês; o Laboratório continua nos 4 idiomas.
 
-## Em aberto
+- **Fase 3**: gerador da Fase 2 (unidade com as adquiridas em volta) sobre uma base ainda não usada. Um padrão tradicional aparece como opção só quando contém apenas unidades conhecidas. Aprovado.
+- **Segunda unidade em foco**: B2 (a próxima da lista) é proposta quando a primeira chega à Fase 3. Até lá, o bloco B da sessão é mais tempo da unidade A ou estudo livre com as adquiridas. Valor configurável. Aprovado.
 
-- **Fase 3**: proposta de usar o gerador da Fase 2 sobre uma base ainda não usada, oferecendo um padrão tradicional só quando ele contém apenas unidades conhecidas.
-- **Segunda unidade em foco**: proposta de abrir B2 só quando A1 chegar à Fase 3 (valor configurável).
+## Plano de implementação
+
+1. Abas "Sessão guiada" / "Laboratório" em `app.html`. Laboratório = tela atual sem mudanças.
+2. `src/js/curriculum.js`: unidades, ordem de entrada, estado inicial, parâmetros.
+3. `src/js/progress.js` + tela "Meu progresso": memória por unidade, exportar/importar JSON.
+4. `src/js/guided.js`: Fases 1 e 2.
+5. Fases 3 e 4.
+6. Sessão de 25 minutos: cronômetro, sugestão de passagem, resumo, retomada.
