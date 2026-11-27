@@ -1,0 +1,99 @@
+# BSL beta: sessão guiada (briefing)
+
+Briefing da versão beta do Brazilian Syncopation Lab. Ponto de partida para as próximas sessões de trabalho.
+
+## Regras de trabalho
+
+- O ramo `main` é o site público: não alterar.
+- Trabalhar no ramo `beta-sessao-guiada`. A Vercel gera um link de pré-visualização para ele.
+- O autor não é desenvolvedor: guiar passo a passo. Mostrar o plano antes de escrever código e esperar aprovação.
+
+## Problema
+
+Hoje o app é um menu com 6 módulos (Fragment Practice, Random Generator, Traditional Patterns, Pattern Rotation, Hybrid Pattern, Creative Flow), muitas bases e estudos salvos. Quem abre não sabe por onde começar nem como retomar o trabalho do dia anterior.
+
+## Princípio
+
+A continuidade segue as unidades, não os estudos. O estudo gerado se usa e se joga fora.
+
+## Unidades
+
+Ataques nas 4 semicolcheias do tempo (1 = ataque).
+
+| Unidade | Ataques | | Unidade | Ataques |
+|---|---|---|---|---|
+| A1 | 1101 | | B1 | 1010 |
+| A2 | 0101 | | B2 | 1111 |
+| A3 | 1001 | | B3 | 1011 |
+| A4 | 1100 | | B4 | 1110 |
+| A5 | 0100 | | B5 | 0111 |
+| A6 | 0001 | | B6 | 0110 |
+| | | | B7 | 1000 |
+| | | | B8 | 0010 |
+| | | | B9 | 0011 |
+| Rest | 0000 | | | |
+
+No código atual a pausa é `B10` (existe também `A7`, outra pausa idêntica).
+
+## Estado inicial
+
+- Já adquiridas: Rest, B7 (semínima), B1 (duas colcheias).
+- Primeira unidade em foco: A1.
+
+## Ordem de entrada
+
+Provisória. Deve ficar numa lista única no código, fácil de mudar.
+
+A1, B2, B4, B3, A4, A3, B8, A2, B6, B9, B5, A5, A6
+
+## Quem decide
+
+- O app propõe sempre a próxima unidade da lista. O aluno pode adiar, não escolher qualquer uma.
+- O aluno escolhe a base e marca quando uma unidade está adquirida.
+- O app escolhe a posição da unidade e as figuras em volta.
+
+## Memória por unidade
+
+- Estado: Nova / Em foco (máximo 2 ao mesmo tempo) / Adquirida.
+- Posições já tocadas: 4 posições em dois compassos de 2/4.
+- Bases usadas.
+- Uma unidade adquirida pode ser reaberta.
+
+## Fases de uma unidade em foco
+
+1. **Fase 1 – Isolada** (usa o Fragment Practice). Só pausas em volta. Uma posição por vez, repetida por vários giros, depois troca. No máximo 2 posições por sessão. Primeiro ouvir, depois tocar com uma nota só.
+2. **Fase 2 – Com as adquiridas** (usa o Random Generator). Em volta só unidades adquiridas. O app favorece as posições menos tocadas. Figuras no tempo (B7, B1) limitadas: no máximo uma a cada dois tempos, nunca duas seguidas (valor ajustável).
+3. **Fase 3 – Outra base** (usa o Traditional Patterns). Mesma unidade sobre uma base ainda não usada.
+4. **Fase 4 – Livre** (usa o Creative Flow). Pergunta e resposta ou improvisação sem partitura.
+
+- O aluno vê "Fase 1, 2, 3, 4"; o nome do módulo pode não aparecer.
+- Passagem de fase (provisório): o aluno toca "próxima fase"; o app sugere a passagem depois de alguns minutos.
+
+## Critério de "adquirida"
+
+Tocada sem ler em pelo menos 3 das 4 posições, em pelo menos 2 bases, com a fase 2 feita. O app mostra os contadores; quem decide é o aluno.
+
+## Sessão tipo (cerca de 25 minutos)
+
+3 min aquecimento com as adquiridas · 8 min unidade A · 8 min unidade B · 5 min fase livre.
+No fim, uma linha de resumo. No dia seguinte o app retoma do ponto deixado.
+
+## Laboratório
+
+Os 6 módulos atuais continuam acessíveis numa aba separada "Laboratório", fora da sessão guiada.
+
+## Salvamento
+
+Estado salvo no navegador (localStorage), com botão para exportar e importar o progresso em arquivo JSON.
+
+## Fora desta beta
+
+Microtiming nas bases; análise de corpus para a ordem das unidades.
+
+## Notas da leitura do código (27/11/2026)
+
+- Site estático (HTML + JS, sem build). Lógica em `src/js/app.js` (funções globais), unidades em `assets/fragments/*.xml`, bases em `src/js/manifest.js` (`AUDIO_TRACKS`), padrões em `src/js/patterns.js`.
+- Os arquivos `A1`–`B9` conferem com a tabela acima.
+- "Base" = faixa de acompanhamento (Baião, Batucada, Frevo, Ijexá, Maracatu, Partido Alto, Samba, Samba Funk, Xote).
+- O Creative Flow atual gera uma partitura híbrida; não tem modo sem partitura. A função `play()` já aceita `callResponse`, mas nenhum botão a usa.
+- Nenhum padrão de `patterns.js` contém A4 ou A6.
