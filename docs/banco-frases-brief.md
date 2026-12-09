@@ -72,16 +72,26 @@ Modo "Inspirado nas salvas":
 
 ## Fora desta beta
 
-- Sessão guiada com unidades em foco (abandonada; código no ramo `beta-sessao-guiada`, a arquivar na etiqueta `arquivo-sessao-guiada`).
+- Sessão guiada com unidades em foco (abandonada; código guardado no ramo `arquivo-sessao-guiada`, antigo `beta-sessao-guiada`).
 - Balanço/microtiming na reprodução.
 - Sincronização online entre aparelhos.
 
 ## Plano
 
-0. Limpeza: etiqueta `arquivo-sessao-guiada`, apagar `beta-sessao-guiada`, criar `beta-banco-frases` (feito), este brief.
-1. Like/dislike embaixo da partitura, votos no navegador. Novo `src/js/phrases.js`; mudanças pequenas em `app.html` e `app.js`.
+0. Limpeza (feito): `beta-sessao-guiada` renomeado para `arquivo-sessao-guiada` pelo Gled; `beta-banco-frases` criado; este brief.
+1. (Feito) Like/dislike embaixo da partitura, votos no navegador. Novo `src/js/phrases.js`; mudanças pequenas em `app.html` e `app.js`.
 2. Ligação com o arquivo JSON (código da Agenda) e "Importar" que junta. Novo `src/js/phrase-file.js`.
 3. Aba "Minhas frases".
 4. Modos "Só salvas" e "Testar em outra base".
 
 Depois de cada passo, testar no link fixo da beta.
+
+## Estado
+
+Passo 1 feito (09/12/2026):
+- Painel "Frases" embaixo da partitura em Random, Hybrid e Creative Flow; escondido nos outros modos e ao carregar um estudo salvo.
+- "👍 Estudo inteiro" dá like só nas frases ainda sem voto nessa base: um 👎 já dado fica como está.
+- Clicar de novo no voto ativo cancela esse último voto. Uma frase sem nenhum voto sai do banco.
+- Ao lado de cada frase aparecem os votos já dados em outras bases.
+- Banco em IndexedDB (`bsl-phrases` / `kv` / `bank`), acessível em `window.BSLPhrases`.
+- Formato: `{ app:'BSL-phrases', version:1, phrases: { "A1 B1 Rest B7": { units, created, bases: { samba: [ { vote, bpm, date } ] } } } }`.

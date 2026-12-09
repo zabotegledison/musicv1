@@ -700,6 +700,8 @@
     }
     state.sequence = restored;
     state.generatedXml = buildScoreFromFragments(restored, FRAGS_PER_BAR);
+    state.phraseSource = null;
+    document.dispatchEvent(new CustomEvent('bsl:studygenerated'));
     state.events = parsePlaybackEventsFromGeneratedXml(state.generatedXml);
     state.currentStudyMeta = saved.meta || {};
     if (saved.meta) {
@@ -937,6 +939,10 @@
     const pauseInfo = sequenceForStudy.length > sequence.length ? ` + 2-bar rests after each 2-bar phrase` : '';
     state.sequence = sequenceForStudy; 
     state.generatedXml = buildScoreFromFragments(sequenceForStudy, fragsPerBar); 
+    // Phrase bank (beta): the study before the optional phrase rests, so votes
+    // always fall on fixed pairs of bars. phrases.js listens for the event.
+    state.phraseSource = { units: sequence, mode: isCreativeFlow ? 'creativeFlow' : mode, expanded: sequenceForStudy.length > sequence.length };
+    document.dispatchEvent(new CustomEvent('bsl:studygenerated'));
     state.events = parsePlaybackEventsFromGeneratedXml(state.generatedXml);
     renderSequence();
     state.currentStudyMeta = { modeLabel, bars };
