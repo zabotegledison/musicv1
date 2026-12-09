@@ -150,6 +150,7 @@ window.BSLPhrases = (function () {
     } catch (e) { console.warn('Phrase bank not readable:', e); saveError = true; }
     ready = true;
     render();
+    document.dispatchEvent(new CustomEvent('bsl:phrasebankchanged'));
   }
 
   // ---- panel under the score -----------------------------------------------
@@ -256,6 +257,7 @@ window.BSLPhrases = (function () {
     }
     render();
     save();
+    document.dispatchEvent(new CustomEvent('bsl:phrasebankchanged'));
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -278,6 +280,8 @@ window.BSLPhrases = (function () {
   // Used by the next steps (file link, "My phrases", new modes).
   return {
     get bank() { return bank; }, set bank(b) { bank = b; },
-    keyOf, voteOn, addVote, removeLastVote, save, render, trackName
+    get ready() { return ready; },
+    keyOf, voteOn, addVote, removeLastVote, toggleVote, save, render, trackName,
+    deletePhrase(key) { delete bank.phrases[key]; }
   };
 })();

@@ -81,7 +81,7 @@ Modo "Inspirado nas salvas":
 0. Limpeza (feito): `beta-sessao-guiada` renomeado para `arquivo-sessao-guiada` pelo Gled; `beta-banco-frases` criado; este brief.
 1. (Feito) Like/dislike embaixo da partitura, votos no navegador. Novo `src/js/phrases.js`; mudanças pequenas em `app.html` e `app.js`.
 2. Ligação com o arquivo JSON (código da Agenda) e "Importar" que junta. Novo `src/js/phrase-file.js`.
-3. Aba "Minhas frases".
+3. (Feito, antes do passo 2 a pedido do Gled) Aba "Minhas frases".
 4. Modos "Só salvas" e "Testar em outra base".
 
 Depois de cada passo, testar no link fixo da beta.
@@ -95,3 +95,12 @@ Passo 1 feito (09/12/2026):
 - Ao lado de cada frase aparecem os votos já dados em outras bases.
 - Banco em IndexedDB (`bsl-phrases` / `kv` / `bank`), acessível em `window.BSLPhrases`.
 - Formato: `{ app:'BSL-phrases', version:1, phrases: { "A1 B1 Rest B7": { units, created, bases: { samba: [ { vote, bpm, date } ] } } } }`.
+
+Passo 3 feito (09/12/2026), antes do passo 2:
+- Abas "Gerador" / "Minhas frases" no topo do app (lembra a última aba).
+- Filtros por base (Todas ou uma) e por voto (👍 padrão, 👎, todos). Com base escolhida: o voto atual nessa base; com "Todas": algum voto assim em qualquer base. Filtros lembrados no navegador.
+- Mapa de bases por frase (sigla da base, 👍/👎, cinza = não testada; detalhe com BPM e data ao passar o mouse).
+- "Tocar sobre" (base + andamento) com ▶ em cada frase: mostra a partitura da frase e toca em loop. Os 👍/👎 da linha votam na base de "Tocar sobre".
+- Lixeira com confirmação; fica vermelha (sugestão) com 👎 em 3 bases ou mais.
+- Ao voltar ao Gerador, o estudo gerado, a base e o andamento voltam como estavam.
+- Ordem: voto mais recente primeiro.

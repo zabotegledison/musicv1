@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/css/style.css?v=41" />
+  <link rel="stylesheet" href="src/css/style.css?v=42" />
 </head>
 <body>
 
@@ -27,6 +27,14 @@
     <h1><span class="t-brazilian">Brazilian</span> <span class="t-lab">Syncopation Lab</span></h1>
         <p class="app-tagline">From rhythmic micro-units to improvisation across Brazilian jazz contexts &mdash; prototype, pedagogical testing version</p>
   </header>
+
+  <!-- Phrase bank (beta): generator / my phrases -->
+  <div class="view-tabs" role="tablist">
+    <button type="button" class="view-tab" role="tab" data-view="gen">Generator</button>
+    <button type="button" class="view-tab" role="tab" data-view="bank">My phrases</button>
+  </div>
+
+  <section id="myPhrasesView" class="my-phrases-view"></section>
 
   <details class="app-about">
     <summary data-i18n="appAboutSummary">Practice flow &amp; about this prototype</summary>
@@ -289,7 +297,8 @@
 <script src="src/js/manifest.js?v=20"></script>
 <script src="src/js/patterns.js?v=13"></script>
 <script src="src/js/app.js?v=24"></script>
-<script src="src/js/phrases.js?v=1"></script>
+<script src="src/js/phrases.js?v=2"></script>
+<script src="src/js/my-phrases.js?v=1"></script>
 <script>
   window.BSL_I18N_CONTENT = {
     en: {
